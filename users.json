@@ -1,0 +1,8 @@
+[
+    {
+        "id": 1,
+        "username": "jiang",
+        "email": "jiangzhiconggg@qq.com",
+        "password": "pbkdf2:sha256:260000$dgu3cYCvE8JZDqrK$a50e1554ad2d71ccef1f3dc3f1133ca8b8ce6cc1d900e7ea2e6d6768872730b2"
+    }
+]
