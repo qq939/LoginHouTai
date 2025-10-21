@@ -1,5 +1,6 @@
 # 忽略密钥文件
 .env_key
+users.json
 
 # Python缓存文件
 __pycache__/

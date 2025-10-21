@@ -1,4 +1,10 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // 校验session，如果未登录或session过期则跳转到登录页面
+    checkSession();
+    
+    // 定期检查session状态（每30秒检查一次）
+    setInterval(checkSession, 30000);
+    
     // 创建五彩纸屑效果
     const confettiContainer = document.querySelector('.confetti-container');
     const colors = ['#ff6b6b', '#4ecdc4', '#ffcc00', '#a17fe0', '#ff9a9e'];
@@ -73,3 +79,39 @@ document.addEventListener('DOMContentLoaded', function() {
         subtitle.style.opacity = '1';
     }, 2500);
 });
+
+// 校验session函数
+function checkSession() {
+    fetch('/api/session', {
+        method: 'GET',
+        credentials: 'include', // 包含cookie
+        cache: 'no-cache' // 禁用缓存，确保每次都从服务器获取最新数据
+    })
+    .then(response => {
+        if (!response.ok) {
+            // 如果响应状态码不是2xx，则跳转到登录页面
+            console.log('Session检查失败，跳转到登录页面');
+            window.location.href = '/login.html';
+            return Promise.reject('Session无效');
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Session检查结果:', data);
+        // 显示剩余时间（如果需要）
+        if (data && data.remaining_seconds) {
+            console.log(`会话剩余时间: ${Math.floor(data.remaining_seconds / 60)}分${data.remaining_seconds % 60}秒`);
+        }
+        
+        if (!data || !data.logged_in) {
+            // 如果未登录，跳转到登录页面
+            console.log('未登录或session已过期，跳转到登录页面');
+            window.location.href = '/login.html';
+        }
+    })
+    .catch(error => {
+        console.error('Session检查失败:', error);
+        // 发生错误时也跳转到登录页面
+        window.location.href = '/login.html';
+    });
+}

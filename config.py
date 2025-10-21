@@ -26,7 +26,8 @@ APP_CONFIG = {
     'SECRET_KEY': 'ENC:gAAAAABo6KT7RAtwg4nZt0noplnNKF0g7iUwLgfa7itfeR_XQd-DC4rB5eKT6dih3BQ3J3cZCis5FS-eWIx___4dddjfFSxt8j-_bqh__DCRUKvW7xrTD3g=',
     'DEBUG': True,
     'HOST': '127.0.0.1',
-    'PORT': 5000
+    'PORT': 5000,
+    'SESSION_LIFETIME': 1  # 会话生存时间（分钟）
 }
 
 # 数据库配置
@@ -38,6 +39,14 @@ DB_CONFIG = {
     'PASSWORD': 'ENC:gAAAAABo6KMr1YNeMX-OvnBkCtaWOGq9Imoa1FLOkKPY4P_c9GgkHYpUcIo9-dfGccRkNsasUWb3gtIqkIbaZAQ3xYvQWr8VYymKOatmCW8MISJxo3RnAlU=',  # 加密的数据库密码
     'HOST': 'ENC:gAAAAABo6KMrnC6Yj7jxcPxqlhwP7zco_QRZbCyZG7yE3jOBg2GwBLDyYyYlH7k7kjXzsdIk2NugqLaMiZQCL2AnP37N-rBcqQ==',  # 加密的数据库主机
     'PORT': '3306',  # 数据库端口
+}
+
+# redis 配置
+REDIS_CONFIG = {
+    'HOST': '8.130.124.108',
+    'PORT': 6379,
+    'DB': 0,
+    'PASSWORD': None  # 如果有密码，设置为字符串
 }
 
 # 用户配置
